@@ -23,7 +23,6 @@ import android.widget.Toast;
 
 public class MainActivity extends AppCompatActivity {
 
-    private TextView txtProducts;
     private RecyclerView recyclerProducts;
 
     @Override
@@ -65,8 +64,11 @@ public class MainActivity extends AppCompatActivity {
                             Response<List<Product>> response) {
 
                         if (!response.isSuccessful()) {
-                            txtProducts.setText(
-                                    "HTTP error: " + response.code());
+                            Toast.makeText(
+                                    MainActivity.this,
+                                    "HTTP error: " + response.code(),
+                                    Toast.LENGTH_LONG
+                            ).show();
                             return;
                         }
 
