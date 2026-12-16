@@ -25,6 +25,14 @@
         android:layout_height="wrap_content"
         android:text="View Stores Map" />
 
+    <!-- Abrir la administración de productos -->
+    <Button
+        android:id="@+id/btnAdminProducts"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Manage Products" />
+
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerProducts"
         android:layout_width="match_parent"

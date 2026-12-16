@@ -41,16 +41,38 @@ public class MainActivity extends AppCompatActivity {
         recyclerProducts=findViewById(R.id.recyclerProducts);
         recyclerProducts.setLayoutManager(
                 new LinearLayoutManager(this));
-        loadProducts();
+        //loadProducts();
 
-        // Abrir el mapa desde el catálogo.
+        // Abrir el mapa desde el catálogo
         Button btnViewStoresMap = findViewById(R.id.btnViewStoresMap);
 
         btnViewStoresMap.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, MapsActivity.class);
             startActivity(intent);
         });
+
+
+        // Abrir la pantalla de administración.
+        Button btnAdminProducts = findViewById(R.id.btnAdminProducts);
+
+        btnAdminProducts.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    AdminActivity.class
+            );
+            startActivity(intent);
+        });
+
     }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        // Actualizar el catálogo al volver a esta pantalla.
+        loadProducts();
+    }
+
 
     private void loadProducts() {
 
@@ -74,10 +96,17 @@ public class MainActivity extends AppCompatActivity {
 
                         List<Product> products = response.body();
 
-                        if (products == null || products.isEmpty()) {
+
+                        if (products == null) {
+                            Toast.makeText(
+                                    MainActivity.this,
+                                    "Invalid server response",
+                                    Toast.LENGTH_LONG
+                            ).show();
                             return;
                         }
 
+                        // Actualizar siempre
                         recyclerProducts.setAdapter(new ProductAdapter(products));
 
                     }

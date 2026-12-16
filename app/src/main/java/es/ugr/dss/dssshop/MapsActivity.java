@@ -7,6 +7,9 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.Toast;
 
+import android.content.Intent;
+import android.net.Uri;
+
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
@@ -99,6 +102,29 @@ public class MapsActivity extends AppCompatActivity
 
         // Obtener las tiendas desde Spring Boot.
         loadStores();
+
+
+        // Abrir indicaciones al pulsar el nombre de una tienda
+        googleMap.setOnInfoWindowClickListener(marker -> {
+
+            // Recuperar las coordenadas del marcador seleccionado
+            LatLng destination = marker.getPosition();
+
+            // Construir la URL de indicaciones de Google Maps
+            String url = "https://www.google.com/maps/dir/?api=1"
+                    + "&destination=" + destination.latitude
+                    + "," + destination.longitude
+                    + "&travelmode=driving";
+
+            // Abrir Google Maps o un navegador compatible
+            Intent intent = new Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse(url)
+            );
+
+            startActivity(intent);
+        });
+
     }
 
 
